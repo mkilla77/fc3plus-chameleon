@@ -1,0 +1,139 @@
+FC III+ Chameleon 2.51
+=========================
+by mKilla and Claude, 2026
+
+A Final Cartridge III+ 4.1 (SAM and EDK, 2015) made for the Turbo Chameleon 64:
+the FC3+ Desktop with a working clock and date, click-to-open menus, more
+systems in the SYSTEM menu, new tools, and fixes so it all works with the
+Chameleon's turbo. The FC3 itself is unchanged underneath: Desktop, freezer,
+fast loader, BASIC extensions and monitor all work as before.
+
+The output is a normal 256 KB FC3 cartridge. Tested on a Turbo Chameleon 64 V2
+and in VICE 3.10 (x64sc).
+
+
+Files
+-----
+fc3plus_cham_2.51.crt   VICE: x64sc -cartcrt fc3plus_cham_2.51.crt
+                        (or File > Attach cartridge image, type CRT)
+fc3plus_cham_2.51.rom   Turbo Chameleon 64: copy it to the SD card as
+                        CHAM64\SLOT3.ROM (keep a copy of your old file)
+fc3plus_cham_patcher_2.51.zip
+                        the patcher (Windows / Python 3): builds the same
+                        cartridge WITH JiffyDOS from your own JiffyDOS ROM,
+                        see "JiffyDOS" below
+licenses\               GUI64 licence
+
+
+What is different from a normal FC3 / FC3+ 4.1
+-----------------------------------------------
+Desktop
+- Menus open with one click and stay open until you pick something.
+- PROJECT is now part of UTILITIES (NOTEPAD, NOTE DLINK, NOTE TLINK).
+- The menu bar shows the date and time: dd.mm.yyyy hh:mm, 24-hour.
+- The clock runs from power-on. It reads the Chameleon's real-time clock (every
+  minute), or an SD2IEC's clock at start. Without either it starts at
+  08.12.2026 14:00 and keeps running across resets.
+- CLOCK > SETTINGS has Time, Date and Alarm panels: click hours / minutes or
+  day / month / year, change them with the arrows, click USE. Time and Date
+  also set the Chameleon RTC, so C64 OS and GUI64 get the same time.
+- INFO has new windows: FC3 MODS (this list, on the C64), TOOLS+ADDONS,
+  CHAMELEON (reads the RTC and shows the date, core ID, turbo, REU and video
+  mode) and ABOUT. In INFO windows < and > turn the pages, X closes.
+- SYSTEM > SAVE SETTINGS stores the Preferences (UTILITIES > PREFERENCES:
+  colours, mouse speed ...), the 24-hour setting and the alarm time in the
+  cartridge memory as the Desktop's defaults. They survive a reset. To keep them
+  after power-off, save the ROM with the Chameleon menu's F4 as
+  CHAM64\SLOT3.ROM (should work; not confirmed on hardware yet).
+
+SYSTEM menu (each starts from the cartridge, no disk needed unless noted)
+- C64 OS BOOT   boots C64 OS from an SD2IEC, CMD or IDE64 drive
+- GEOS          GEOS 2.1e from the ROM (DESK TOP from GEOS64.D64 in drive 8)
+- GEOS BOOT     boots a GEOS boot disk on drives 8-15
+- GUI64         GUI64 2.3 by WebFritzi; its clock comes from the Chameleon
+                RTC, and Start > BASIC goes to FC3 BASIC
+- BASIC         FC3 BASIC (blue screen, white text = FC3 commands active;
+                the classic light blue on blue means plain BASIC without them)
+- TSB BASIC     Tuned Simons' BASIC 2.60 (TSB NEO by Arndt Dettke) with
+                TSB.MON at $7000: C= F1 or SYS $7000, X returns to TSB
+- FINAL KILL, FREEZER, REDRAW as in FC3+
+- SAVE SETTINGS see above
+
+TOOLS menu
+- FLOPPY COMMANDER  Multi Floppy Commander with Turbo 1.62 by retrochicken64:
+                    two-panel file manager and disk copier. Runs at 1 MHz.
+                    Press R once after it starts so it detects the 1541 and
+                    switches its disk turbo on; F1 = keys; up-arrow = back to
+                    FC3 BASIC. With turbo on both drives a copy reads fast and
+                    writes at normal speed (fast write fails on the Chameleon
+                    with TARGET WRITE ERROR).
+- DIR MASTER 8.5    Coghen, improved by Erol/Hitmen/Tempest. Unpacks itself for
+                    about 10 seconds at 1 MHz (striped border), then R reads
+                    the disk, * = help, Q = quit to BASIC.
+- SIDPLAY64         SID player
+
+These replace FC3+ 4.1's original TOOLS (DIR MASTER, SID RIPPER PRO, FC3
+BACKUP UPDATER, FC CAPTURE ...), which don't fit any more.
+
+Turbo Chameleon 64
+- With the Chameleon turbo on, the freezer menu and FC3's own fast loader are
+  switched to 1 MHz while they run (they use timing loops), so they work as on
+  a real C64; the turbo comes back afterwards.
+- Buttons: red (reset) = the Desktop; hold RUN/STOP while pressing it for FC3
+  BASIC. White (freeze) = restarts the running SYSTEM program (GEOS, GUI64,
+  TSB, C64 OS ...), else FC3 BASIC. Black = the Chameleon menu (unchanged).
+  The freezer is in the Desktop: SYSTEM > FREEZER.
+- Fixed: the occasional hang going from the Desktop to BASIC; Desktop > BASIC
+  after mounting a .d64 in the Chameleon menu.
+
+
+Turbo Chameleon 64 set-up
+-------------------------
+1. Copy fc3plus_cham_2.51.rom to the SD card as CHAM64\SLOT3.ROM.
+2. Chameleon menu > Options:
+   - Boot-loader settings: boot from SD card = on
+   - Cartridges: Cartridge Type Slot 3 = Final Cartridge 3,
+     default Cartridge = 3, Cartridge mount slot = always slot 4
+     (mounting a game .crt then never replaces FC III+)
+   - Turbo: Turbo IEC sensitive = on
+   - Write Settings
+3. Power off and on: the FC III+ Desktop comes up.
+Games: mount a .crt (it goes to slot 4). Back to FC III+: menu, F7 (Reset with
+Cartridge). F3 (Reset to Basic) gives a plain C64.
+
+
+JiffyDOS
+--------
+This download has no JiffyDOS: it is a commercial ROM (still sold by Retro
+Innovations) and may not be passed on. If you own JiffyDOS 6.01, the patcher
+(fc3plus_cham_patcher_2.51.zip, Windows with Python 3) builds the same
+cartridge plus SYSTEM > JIFFYDOS (BASIC with the JiffyDOS KERNAL from RAM, SMON
+at $C000) from your own files. It also makes a complete Chameleon ROM set
+(KERNAL, BASIC, characters, 1541 / JiffyDOS 1541) from your ROM files.
+
+
+Known limits
+------------
+- The cartridge is full: no room for more tools.
+- FLOPPY COMMANDER and DIR MASTER 8.5 run at 1 MHz.
+- Only the Turbo Chameleon 64 V2 and VICE were tested. Other FC3 hardware
+  (e.g. EasyFlash 3 in FC3 mode) should work for everything except the
+  Chameleon features (RTC, buttons, turbo switching).
+
+
+Credits
+-------
+FC III+ Chameleon: mKilla and Claude (Anthropic's AI), 2026.
+Based on the Final Cartridge III+ 4.1 by SAM and EDK (2015) and the Final
+Cartridge III by Riska (1987).
+Included, all belonging to their authors - thank you:
+  Multi Floppy Commander with Turbo 1.62 - retrochicken64
+    (gitlab.com/retro3872809/commodore-64/mfcwt)
+  DIR MASTER 8.5 - Coghen (-CGN-), improved by Erol/Hitmen/Tempest
+  GEOS 2.1e cartridge - Ilker Ficicilar; GEOS by Berkeley Softworks
+  TSB NEO (Tuned Simons' BASIC 2.60) - Arndt Dettke
+  GUI64 2.3 - (c) 2025 WebFritzi, CC BY-NC 4.0 (licenses\GUI64_License.txt),
+    changed to start from the cartridge
+  SIDPLAY64
+C64 OS BOOT and GEOS BOOT are our own boot loaders; C64 OS (Greg Nacu) and GEOS
+disks are not included.

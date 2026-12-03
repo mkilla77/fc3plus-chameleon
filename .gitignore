@@ -1,0 +1,10 @@
+# no ROMs or cartridge images in the repository (the release zip has the cartridge)
+*.crt
+*.rom
+CHAM64/
+build/
+output/
+# the patcher keeps your file paths here
+fc3patcher_settings.json
+__pycache__/
+*.pyc

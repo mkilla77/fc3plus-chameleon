@@ -1,0 +1,629 @@
+{
+ "base": "@input:fc3base",
+ "output": "fc3plus_cham.crt",
+ "write_bin": false,
+ "patches": [
+  "clock",
+  "24h",
+  "rtc",
+  "date",
+  "dateset",
+  "merge",
+  "sticky",
+  "version",
+  "buttons",
+  "frzturbo",
+  "fastload",
+  "fc3basic",
+  "winnav"
+ ],
+ "version": {
+  "bar": "2.51",
+  "title": "FC III+ CHAMELEON V2.51",
+  "line": "Developed 1987-2026",
+  "desktop": "2.51",
+  "clock": "2.0",
+  "date": "NOV 2026"
+ },
+ "jiffydos": "@input:jiffydos_c64",
+ "tools": [
+  {
+   "label": "FC3 MODS",
+   "menu": "info",
+   "window": [
+    [
+     "This cartridge  (1/7)",
+     "FC III+ Chameleon 2.51, based on the",
+     "FC3+ 4.1 Desktop. Menus open with a",
+     "click and stay open. PROJECT is now",
+     "part of UTILITIES: NOTEPAD, NOTE",
+     "DLINK and NOTE TLINK (were DLINK and",
+     "TLINK). In INFO windows < and > turn",
+     "the pages, X closes."
+    ],
+    [
+     "Chameleon buttons  (2/7)",
+     "Red (reset): the Desktop. Hold",
+     "RUN/STOP while pressing it for FC3",
+     "BASIC. White: restarts the running",
+     "SYSTEM program (GEOS, GUI64, TSB,",
+     "JiffyDOS ...), else FC3 BASIC.",
+     "Black: the Chameleon menu.",
+     "Freezer: SYSTEM >",
+     "FREEZER."
+    ],
+    [
+     "Turbo, FC3 BASIC  (3/7)",
+     "With the Chameleon turbo on, the",
+     "freezer menu and FC3's fast loader",
+     "run at 1 MHz (their timing loops),",
+     "so they work as on a C64.",
+     "FC3 BASIC is blue with white text.",
+     "Light blue on blue: plain BASIC,",
+     "no FC3 commands."
+    ],
+    [
+     "Date and time  (4/7)",
+     "The menu bar shows dd.mm.yyyy hh:mm,",
+     "read from the Chameleon RTC (every",
+     "minute) or an SD2IEC at start. C64",
+     "OS reads the same clock. No RTC:",
+     "starts at 08.12.2026 14:00 and goes",
+     "on after a reset."
+    ],
+    [
+     "Clock settings  (5/7)",
+     "CLOCK > SETTINGS: Time, Date, Alarm.",
+     "Click hours / minutes or day / month",
+     "/ year, change it with the arrows,",
+     "then click USE. Time and Date USE",
+     "also set the Chameleon RTC, so C64",
+     "OS gets the new time too."
+    ],
+    [
+     "Chameleon clock  (6/7)",
+     "INFO > CHAMELEON reads the",
+     "Chameleon's real-time clock, sets",
+     "the Desktop clock and shows the",
+     "date, core ID, turbo, REU and video.",
+     "GUI64 takes its time from it too,",
+     "GEOS with geoCham64RTC on its disk."
+    ],
+    [
+     "Saving settings  (7/7)",
+     "SYSTEM > SAVE SETTINGS writes the",
+     "Preferences (UTILITIES) and the",
+     "24-hour clock and alarm time (CLOCK",
+     "> SETTINGS) into the cartridge",
+     "memory as the Desktop's defaults.",
+     "To keep them after power-off:",
+     "Chameleon menu, F4: save",
+     "the ROM as CHAM64/SLOT3.ROM."
+    ]
+   ]
+  },
+  {
+   "label": "TOOLS+ADDONS",
+   "menu": "info",
+   "window": [
+    [
+     "Monitors  (1/5)",
+     "FC3 BASIC: MON, FC3's own monitor.",
+     "TSB BASIC: TSB.MON at $7000, C= F1",
+     "or SYS $7000; X returns to TSB.",
+     "JiffyDOS: SMON at $C000 comes with",
+     "it: SYS 49152; X returns to",
+     "JiffyDOS. SMON: assembler,",
+     "disassembler, memory, trace",
+     "and disk commands."
+    ],
+    [
+     "JiffyDOS  (2/5)",
+     "SYSTEM > JIFFYDOS starts BASIC with",
+     "the JiffyDOS 6.01 KERNAL, from RAM.",
+     "SMON comes with it: SYS 49152, and",
+     "X goes back to JiffyDOS. F-keys work",
+     "in direct mode; after a program,",
+     "SYS 58551 turns them on again.",
+     "White: JiffyDOS again",
+     "Red: Desktop."
+    ],
+    [
+     "TSB BASIC  (3/5)",
+     "SYSTEM > TSB BASIC starts Tuned",
+     "Simons' BASIC 2.60 with TSB.MON,",
+     "an SMON at $7000. Press C= F1 or",
+     "type SYS $7000; X returns to TSB.",
+     "BASIC memory ends at $7000, so",
+     "programs can't overwrite it.",
+     "A reset returns to",
+     "the FC3 Desktop."
+    ],
+    [
+     "Other systems  (4/5)",
+     "C64 OS BOOT: C64 OS from an SD2IEC,",
+     "CMD or IDE64 drive. GEOS: GEOS 2.1e",
+     "from the ROM, DESK TOP from",
+     "GEOS64.D64 in drive 8. GEOS BOOT:",
+     "a GEOS boot disk on drives 8-15.",
+     "GUI64 2.3: WebFritzi, CC BY-NC 4.0.",
+     "GUI64 Start > BASIC goes",
+     "to FC3 BASIC."
+    ],
+    [
+     "Floppy Commander  (5/5)",
+     "TOOLS > FLOPPY COMMANDER: Multi",
+     "Floppy Commander with Turbo 1.62 by",
+     "retrochicken64 (2026). Thank you!",
+     "1 MHz, R = disk turbo, F1 = keys.",
+     "Turbo on both drives: copy reads",
+     "fast and writes at normal speed.",
+     "up-arrow = FC3 BASIC."
+    ]
+   ],
+   "_page_needs": {
+    "JiffyDOS": "jiffydos_c64",
+    "TSB BASIC": "tsb",
+    "Floppy Commander": "mfcwt"
+   }
+  },
+  {
+   "label": "CHAMELEON",
+   "menu": "info",
+   "window": "chamclock"
+  },
+  {
+   "label": "ABOUT",
+   "menu": "info",
+   "window": [
+    "FC III+ Chameleon 2.51",
+    "by mKilla and Claude, 2026.",
+    "Based on the Final Cartridge III+",
+    "4.1 (SAM and EDK, 2015) and the",
+    "Final Cartridge III (Riska, 1987).",
+    "SMON, TSB, JiffyDOS, GEOS, GUI64 and",
+    "all tools belong to their authors.",
+    "Thanks to retrochicken64 for MFCWT.",
+    "Have fun!"
+   ]
+  },
+  {
+   "label": "C64 OS BOOT",
+   "prg": "payloads/c64osboot.prg",
+   "menu": "system"
+  },
+  {
+   "label": "GEOS",
+   "prg": "@geos/geos21e_4108.prg",
+   "start": "$8009",
+   "pokes": [
+    [
+     57343,
+     240
+    ]
+   ],
+   "menu": "system",
+   "_input": "geos",
+   "_needs": "geos",
+   "_sha1": {
+    "geos21e_4108.prg": "d17144b4a29d7e372d3e51c8228b2c50a212bb6c"
+   }
+  },
+  {
+   "label": "GEOS BOOT",
+   "prg": "payloads/geosboot.prg",
+   "menu": "system"
+  },
+  {
+   "label": "GUI64",
+   "prg": "payloads/gui64_v23_win_fc3basic.prg",
+   "start": "$74FB",
+   "pack": true,
+   "menu": "system",
+   "rom8k": [
+    "payloads/gui64_v23_win_rom5.bin",
+    "payloads/gui64_v23_win_rom6.bin",
+    "payloads/gui64_v23_win_rom7.bin"
+   ],
+   "bankpatch": [
+    [
+     28884,
+     0
+    ],
+    [
+     28962,
+     1
+    ],
+    [
+     29003,
+     0
+    ],
+    [
+     29738,
+     1
+    ],
+    [
+     29753,
+     0
+    ],
+    [
+     2101,
+     1
+    ],
+    [
+     22859,
+     1
+    ],
+    [
+     22878,
+     2
+    ],
+    [
+     22887,
+     1
+    ],
+    [
+     22894,
+     2
+    ],
+    [
+     22902,
+     1
+    ],
+    [
+     22945,
+     1
+    ],
+    [
+     23003,
+     1
+    ],
+    [
+     23023,
+     0
+    ],
+    [
+     23031,
+     1
+    ],
+    [
+     23688,
+     1
+    ]
+   ]
+  },
+  {
+   "label": "FLOPPY COMMANDER",
+   "prg": "@mfcwt/mfcwt_start.prg",
+   "start": "jmp",
+   "rom8k": [
+    "@mfcwt/mfcwt_rom0.bin",
+    "@mfcwt/mfcwt_rom1.bin",
+    "@mfcwt/mfcwt_rom2.bin",
+    "@mfcwt/mfcwt_rom3.bin",
+    "@mfcwt/mfcwt_rom4.bin",
+    "@mfcwt/mfcwt_rom5.bin",
+    "@mfcwt/mfcwt_rom6.bin",
+    "@mfcwt/mfcwt_rom7.bin"
+   ],
+   "bankpatch": [
+    [
+     2115,
+     0
+    ]
+   ],
+   "rompatch": [
+    [
+     0,
+     36757,
+     1
+    ],
+    [
+     0,
+     36765,
+     0
+    ],
+    [
+     0,
+     36771,
+     0
+    ],
+    [
+     0,
+     36858,
+     2
+    ],
+    [
+     0,
+     36866,
+     0
+    ],
+    [
+     0,
+     36880,
+     0
+    ],
+    [
+     0,
+     36988,
+     3
+    ],
+    [
+     0,
+     36996,
+     0
+    ],
+    [
+     0,
+     37002,
+     0
+    ],
+    [
+     1,
+     39967,
+     7
+    ],
+    [
+     1,
+     39975,
+     1
+    ],
+    [
+     2,
+     39948,
+     0
+    ],
+    [
+     3,
+     37318,
+     5
+    ],
+    [
+     3,
+     37348,
+     0
+    ],
+    [
+     5,
+     34461,
+     5
+    ],
+    [
+     5,
+     34469,
+     2
+    ],
+    [
+     5,
+     36820,
+     4
+    ],
+    [
+     5,
+     36864,
+     0
+    ],
+    [
+     5,
+     37275,
+     3
+    ],
+    [
+     5,
+     37283,
+     5
+    ],
+    [
+     0,
+     40471,
+     0
+    ],
+    [
+     0,
+     40472,
+     1
+    ],
+    [
+     0,
+     40473,
+     2
+    ],
+    [
+     0,
+     40474,
+     3
+    ],
+    [
+     0,
+     40475,
+     4
+    ],
+    [
+     0,
+     40476,
+     5
+    ],
+    [
+     0,
+     40477,
+     6
+    ],
+    [
+     0,
+     40478,
+     7
+    ]
+   ],
+   "_input": "mfcwt",
+   "_needs": "mfcwt",
+   "_sha1": {
+    "mfcwt_start.prg": "4ff6329058390f5df61a75e35195e9f45e97c8fa"
+   },
+   "_parts_sha": "9b5bef080f55e1edc8e804150392449dc1f1ffe3"
+  },
+  {
+   "label": "DIR MASTER 8.5",
+   "prg": "@dirmaster85/dirmaster85.prg",
+   "ram_pokes": [
+    [
+     186,
+     8
+    ]
+   ],
+   "_input": "dirmaster85",
+   "_needs": "dirmaster85",
+   "_else": {
+    "label": "DIR MASTER",
+    "prg": "@dirmaster/dirmaster.prg",
+    "start": "$0811",
+    "ram_pokes": [
+     [
+      174,
+      255,
+      13
+     ],
+     [
+      45,
+      255,
+      13
+     ],
+     [
+      56,
+      160
+     ],
+     [
+      808,
+      234
+     ]
+    ],
+    "_input": "fc3base",
+    "_convert": "dirmaster",
+    "_sha1": {
+     "dirmaster.prg": "3aa7fe234cf034110618c4334465113f8b0b8c44"
+    }
+   },
+   "_sha1": {
+    "dirmaster85.prg": "927c5d6be607c76651d0160c31a1c90405daaa2e"
+   }
+  },
+  {
+   "label": "SIDPLAY64",
+   "prg": "@sidplay/sidplay64-normal.prg",
+   "_input": "sidplay",
+   "_needs": "sidplay",
+   "_sha1": {
+    "sidplay64-normal.prg": "4492aa863733511abbd0ebdaf12af104e97e8c8d"
+   }
+  },
+  {
+   "label": "SMON MONITOR",
+   "prg": "payloads/SMONFC000.prg",
+   "start": "jmp",
+   "menu": "none",
+   "_needs": "jiffydos_c64"
+  },
+  {
+   "label": "TSB BASIC",
+   "prg": "@tsb/TSB.NEO.prg",
+   "start": "$C000",
+   "pack": true,
+   "pokes": [
+    [
+     49187,
+     184
+    ],
+    [
+     32898,
+     8
+    ],
+    [
+     50572,
+     10
+    ],
+    [
+     50573,
+     23
+    ],
+    [
+     50759,
+     32
+    ],
+    [
+     49207,
+     112
+    ],
+    [
+     50896,
+     83,
+     89,
+     83,
+     36,
+     55,
+     48,
+     48,
+     48,
+     58,
+     13,
+     0
+    ]
+   ],
+   "menu": "system",
+   "extra_prgs": [
+    "@tsb/TSB.MON.prg"
+   ],
+   "_input": "tsb",
+   "_needs": "tsb",
+   "_sha1": {
+    "TSB.NEO.prg": "b75d58746aec2c09d12cf4a5182a89b6abddbb53",
+    "TSB.MON.prg": "90ef192918652d9f66fc1cea99a585ddd5395ed0"
+   }
+  },
+  {
+   "label": "SAVE SETTINGS",
+   "menu": "system",
+   "window": "savesettings"
+  }
+ ],
+ "system_order": [
+  "C64 OS BOOT",
+  "GEOS",
+  "GEOS BOOT",
+  "GUI64",
+  "BASIC",
+  "TSB BASIC",
+  "JIFFYDOS",
+  "FINAL KILL",
+  "FREEZER",
+  "REDRAW",
+  "SAVE SETTINGS"
+ ],
+ "jiffydos_extras": [
+  "SMON MONITOR"
+ ],
+ "packer": "lzb",
+ "jiffydos_smon_key": false,
+ "write_rom": true,
+ "jiffydos_pokes": [
+  [
+   50044,
+   53
+  ],
+  [
+   51446,
+   53
+  ],
+  [
+   51568,
+   53
+  ],
+  [
+   52751,
+   53
+  ],
+  [
+   53196,
+   53
+  ]
+ ],
+ "_from": "rom30.fc3proj.json"
+}

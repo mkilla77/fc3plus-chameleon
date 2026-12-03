@@ -1,0 +1,41 @@
+FC III+ Chameleon 2.51 - Patcher
+====================================
+
+Builds the FC III+ Chameleon cartridge (a Final Cartridge III+ 4.1 with a click-to-open Desktop, clock / date from
+the Turbo Chameleon 64's RTC, SYSTEM / CLOCK / INFO menus, Chameleon buttons, FC3 BASIC, Save settings, GUI64,
+SMON ...) from YOUR OWN files. This download contains no ROMs and no programs that may not be passed on.
+
+Start
+  Windows with Python 3 (python.org; tkinter is included). Double-click fc3patcher.pyw
+  (or: python fc3patcher.pyw). Nothing else to install; nothing is downloaded or sent.
+
+What to give (hover a name in the window for details)
+  Required   Final Cartridge III+ 4.1 CRT (FC_III_4.1.crt, 256 KB)
+  Optional   JiffyDOS C64 KERNAL (JiffyDOS 6.01)       -> SYSTEM > JIFFYDOS, with SMON at $C000
+             Multi Floppy Commander with Turbo CRT     -> TOOLS > FLOPPY COMMANDER
+               (main_162.crt, gitlab.com/retro3872809/commodore-64/mfcwt)
+             GEOS 2.1e cartridge (geos21e-4108.crt)    -> SYSTEM > GEOS
+             TSB NEO disk (tsbneo_260228.d64)          -> SYSTEM > TSB BASIC
+             SIDPLAY64 (.prg or .d64)                  -> TOOLS > SIDPLAY64
+             DIR MASTER 8.5 ("dir master v8.5!.prg")   -> TOOLS > DIR MASTER 8.5
+               (without it, FC3+'s own DIR MASTER is taken from your FC3+ CRT)
+  Turbo Chameleon 64 ROM set (optional): C64 KERNAL, BASIC, character ROM, 1541 ROM (and the JiffyDOS 1541
+             ROM for the JiffyDOS set).
+  Each file is checked (size, contents, the versions tested); a tool you don't give is simply left out.
+
+Press Patch. Output (folder of your choice):
+  fc3plus_cham_2.51.crt   for VICE (x64sc -cartcrt fc3plus_cham_2.51.crt)
+  fc3plus_cham_2.51.rom   for the Turbo Chameleon 64: SD card CHAM64\SLOT3.ROM
+  CHAM64\                  complete ROM set for the SD card (keep a copy of your old files first)
+
+Turbo Chameleon 64 settings: boot from SD card = on; Cartridge Type Slot 3 = Final Cartridge 3; default
+Cartridge = 3; Cartridge mount slot = always slot 4; Turbo IEC sensitive = on; Write Settings.
+
+Credits
+  FC III+ Chameleon by mKilla and Claude, 2026. Based on the Final Cartridge III+ 4.1 (SAM and EDK, 2015) and the
+  Final Cartridge III (Riska, 1987).
+  Included: SMON (c) 2022 Claus Schlereth, MIT licence (light\licenses\SMON_LICENSE);
+            GUI64 2.3 (c) 2025 WebFritzi, CC BY-NC 4.0, changed to run from the FC3 (light\licenses\GUI64_License.txt).
+  From your own files: Final Cartridge III+, JiffyDOS (CMD), Commodore ROMs, Multi Floppy Commander with Turbo
+  (retrochicken64), GEOS 2.1e (Ilker Ficicilar; GEOS by Berkeley Softworks), TSB NEO (Arndt Dettke),
+  SIDPLAY64, DIR MASTER 8.5 (Coghen; improved by Erol/Hitmen/Tempest). All belong to their authors - thank you!
