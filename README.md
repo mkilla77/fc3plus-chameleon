@@ -3,8 +3,17 @@
 A Final Cartridge III+ 4.1 (SAM and EDK, 2015) made for the Turbo Chameleon 64. The FC3 underneath is unchanged:
 Desktop, freezer, fast loader, BASIC extensions and monitor work as before.
 
-**Download:** the cartridge is in [Releases](../../releases) (`fc3plus_cham_2.51.zip`: `.crt` for VICE, `.rom` for
-the Chameleon, documentation, patcher). This repository has the patcher's sources only: **no ROMs, no `.crt`**.
+## Download
+
+Release [v2.51](https://github.com/mkilla77/fc3plus-chameleon/releases/tag/v2.51):
+- [fc3plus_cham_2.51.zip](https://github.com/mkilla77/fc3plus-chameleon/releases/download/v2.51/fc3plus_cham_2.51.zip)
+  (485 KB): `.crt` for VICE, `.rom` for the Chameleon, documentation, patcher.
+- [fc3plus_cham_2.51_full.zip](https://github.com/mkilla77/fc3plus-chameleon/releases/download/v2.51/fc3plus_cham_2.51_full.zip)
+  (1.5 MB): everything except JiffyDOS: the full FC3+ Builder app (projects, every program, ROM patches, Desktop
+  windows, CRT import, Chameleon ROM sets), the patcher, the command line, all tools and programs used in the
+  cartridge, tests and the technical README. Start with `RELEASE.txt`.
+
+This repository has the patcher's sources only: **no ROMs, no `.crt`**.
 
 ## What's different
 
