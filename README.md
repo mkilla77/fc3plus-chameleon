@@ -5,15 +5,11 @@ Desktop, freezer, fast loader, BASIC extensions and monitor work as before.
 
 ## Download
 
-Release [v2.51](https://github.com/mkilla77/fc3plus-chameleon/releases/tag/v2.51):
-- [fc3plus_cham_2.51.zip](https://github.com/mkilla77/fc3plus-chameleon/releases/download/v2.51/fc3plus_cham_2.51.zip)
-  (485 KB): `.crt` for VICE, `.rom` for the Chameleon, documentation, patcher.
-- [fc3plus_cham_2.51_full.zip](https://github.com/mkilla77/fc3plus-chameleon/releases/download/v2.51/fc3plus_cham_2.51_full.zip)
-  (1.5 MB): everything except JiffyDOS: the full FC3+ Builder app (projects, every program, ROM patches, Desktop
-  windows, CRT import, Chameleon ROM sets), the patcher, the command line, all tools and programs used in the
-  cartridge, tests and the technical README. Start with `RELEASE.txt`.
-
-This repository has the patcher's sources only: **no ROMs, no `.crt`**.
+**[fc3plus_cham_2.51.zip](https://github.com/mkilla77/fc3plus-chameleon/releases/download/v2.51/fc3plus_cham_2.51.zip)**
+(release [v2.51](https://github.com/mkilla77/fc3plus-chameleon/releases/tag/v2.51)):
+- `fc3plus_cham_2.51.crt` for VICE, `fc3plus_cham_2.51.rom` for the Chameleon;
+- `fc3plus_cham.txt`: the documentation (also in [docs/fc3plus_cham.txt](docs/fc3plus_cham.txt));
+- `fc3plus_cham_patcher_2.51\`: the patcher (the contents of this repository).
 
 ## What's different
 
@@ -27,8 +23,6 @@ This repository has the patcher's sources only: **no ROMs, no `.crt`**.
 - **Chameleon:** the freezer menu and FC3's fast loader switch to 1 MHz while they run, so they work with turbo
   on. White button = restart the running system (else FC3 BASIC), red = Desktop.
 
-The full description, the set-up, known limits and credits: [docs/fc3plus_cham.txt](docs/fc3plus_cham.txt).
-
 ## Set-up (Turbo Chameleon 64)
 
 1. Copy `fc3plus_cham_2.51.rom` to the SD card as `CHAM64\SLOT3.ROM` (keep a copy of your old file).
@@ -39,16 +33,14 @@ The full description, the set-up, known limits and credits: [docs/fc3plus_cham.t
 
 VICE: `x64sc -cartcrt fc3plus_cham_2.51.crt`.
 
-## JiffyDOS and the patcher
+## The patcher and JiffyDOS
 
-JiffyDOS is not included: it is a commercial ROM. If you own JiffyDOS 6.01, the patcher builds the same cartridge
-with SYSTEM > JIFFYDOS from your own file. It can also make a complete Chameleon ROM set (KERNAL, BASIC,
-characters, 1541 / JiffyDOS 1541) from your ROM files.
-
-- Windows (or any system) with Python 3 and tkinter; nothing else to install, nothing is downloaded or sent.
-- `python fc3patcher.pyw`, give your files (each is checked by size and content), press **Patch**.
-- Required: the Final Cartridge III+ 4.1 CRT. Optional: JiffyDOS C64 KERNAL, Multi Floppy Commander with Turbo
-  CRT, GEOS 2.1e cartridge, TSB NEO disk, SIDPLAY64, DIR MASTER 8.5. A tool you don't give is left out.
+Everything is included except JiffyDOS, a commercial ROM. `python fc3patcher.pyw` (Python 3 with tkinter, nothing
+else to install; nothing is downloaded or sent), then **Patch**:
+- without JiffyDOS: the cartridge as released, and if you like the stock Chameleon ROM set (KERNAL, BASIC,
+  characters, 1541 ROM and SLOT3.ROM in a `CHAM64` folder);
+- with your JiffyDOS 6.01 C64 KERNAL: the cartridge with SYSTEM > JIFFYDOS (SMON at $C000 comes with it);
+- with your JiffyDOS 1541 ROM too: the Chameleon JiffyDOS ROM set.
 
 Details: [docs/PATCHER.txt](docs/PATCHER.txt).
 
@@ -56,9 +48,10 @@ Details: [docs/PATCHER.txt](docs/PATCHER.txt).
 |---|---|
 | `fc3patcher.pyw` | the patcher window |
 | `fc3builder/` | the cartridge builder: menus, ROM patches, windows, packers, 6502 assembler |
-| `tools/` | converters: Multi Floppy Commander CRT, GEOS / GUI64, DIR MASTER |
-| `light/recipe.json` | what goes into 2.51: menus, windows, patches, which input each tool comes from |
-| `light/payloads/` | the programs that may be shared: our boot loaders, SMON, GUI64 (with `light/licenses/`) |
+| `light/recipe.json` | what goes into 2.51: menus, windows, patches, programs |
+| `light/payloads/` | every program in the cartridge, ready to use |
+| `light/bundled/` | the Final Cartridge III+ 4.1 CRT and the C64 / 1541 ROMs for the Chameleon ROM set |
+| `light/licenses/` | GUI64, SMON and Multi Floppy Commander licence files |
 
 ## Credits
 
@@ -66,9 +59,9 @@ FC III+ Chameleon: mKilla, made with Claude (Anthropic's AI); tested on a Turbo 
 Based on the Final Cartridge III+ 4.1 by SAM and EDK (2015) and the Final Cartridge III by Riska (1987).
 Multi Floppy Commander with Turbo by retrochicken64; DIR MASTER 8.5 by Coghen (-CGN-), improved by
 Erol/Hitmen/Tempest; GEOS 2.1e cartridge by Ilker Ficicilar (GEOS by Berkeley Softworks); TSB NEO by Arndt Dettke;
-GUI64 2.3 by WebFritzi (CC BY-NC 4.0); SMON by Claus Schlereth (MIT); SIDPLAY64. All belong to their authors -
-thank you!
+GUI64 2.3 by WebFritzi (CC BY-NC 4.0); SMON by Claus Schlereth (MIT); SIDPLAY64; C64 / 1541 ROMs by Commodore.
+All belong to their authors - thank you!
 
 Feedback is welcome, especially from other set-ups (Chameleon plugged into a C64, other cores).
 
-Licence of the patcher's code: MIT ([LICENSE](LICENSE)); the included programs keep their own licences.
+Licence of the patcher's code: MIT ([LICENSE](LICENSE)); everything in `light/` keeps its own licence.

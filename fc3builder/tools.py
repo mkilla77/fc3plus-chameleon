@@ -18,6 +18,9 @@ def load_settings():
             s.update(json.load(open(SETTINGS_PATH, encoding='utf-8')))
         except (OSError, ValueError):
             pass
+    for k in ('last_project', 'default_project'):         # relative = relative to the app folder (a release)
+        if s.get(k) and not os.path.isabs(s[k]):
+            s[k] = os.path.join(APP_DIR, s[k])
     if not os.path.exists(s['vice']) and shutil.which('x64sc'):
         s['vice'] = shutil.which('x64sc')
     if not os.path.exists(s['petcat']) and shutil.which('petcat'):

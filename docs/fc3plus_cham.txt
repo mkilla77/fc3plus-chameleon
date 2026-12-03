@@ -18,11 +18,12 @@ fc3plus_cham_2.51.crt   VICE: x64sc -cartcrt fc3plus_cham_2.51.crt
                         (or File > Attach cartridge image, type CRT)
 fc3plus_cham_2.51.rom   Turbo Chameleon 64: copy it to the SD card as
                         CHAM64\SLOT3.ROM (keep a copy of your old file)
-fc3plus_cham_patcher_2.51.zip
-                        the patcher (Windows / Python 3): builds the same
-                        cartridge WITH JiffyDOS from your own JiffyDOS ROM,
-                        see "JiffyDOS" below
-licenses\               GUI64 licence
+fc3plus_cham_patcher_2.51\
+                        the patcher (Windows / Python 3): everything is
+                        included except JiffyDOS. Adds SYSTEM > JIFFYDOS from
+                        your own JiffyDOS file and makes a complete Chameleon
+                        ROM set, see "JiffyDOS" below
+licenses\               GUI64 licence, Multi Floppy Commander notices
 
 
 What is different from a normal FC3 / FC3+ 4.1
@@ -105,11 +106,15 @@ Cartridge). F3 (Reset to Basic) gives a plain C64.
 JiffyDOS
 --------
 This download has no JiffyDOS: it is a commercial ROM (still sold by Retro
-Innovations) and may not be passed on. If you own JiffyDOS 6.01, the patcher
-(fc3plus_cham_patcher_2.51.zip, Windows with Python 3) builds the same
-cartridge plus SYSTEM > JIFFYDOS (BASIC with the JiffyDOS KERNAL from RAM, SMON
-at $C000) from your own files. It also makes a complete Chameleon ROM set
-(KERNAL, BASIC, characters, 1541 / JiffyDOS 1541) from your ROM files.
+Innovations) and may not be passed on. Everything else is included in the
+patcher (fc3plus_cham_patcher_2.51\fc3patcher.pyw, Windows or any system with
+Python 3):
+- without JiffyDOS it builds this cartridge again, and can make the stock
+  Chameleon ROM set (KERNAL, BASIC, characters, 1541 ROM and SLOT3.ROM);
+- give your JiffyDOS 6.01 C64 KERNAL and the cartridge gets SYSTEM > JIFFYDOS
+  (BASIC with the JiffyDOS KERNAL from RAM, SMON at $C000);
+- add your JiffyDOS 1541 ROM for the Chameleon JiffyDOS ROM set.
+Also on GitHub: https://github.com/mkilla77/fc3plus-chameleon
 
 
 Known limits

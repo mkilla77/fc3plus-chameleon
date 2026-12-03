@@ -1,8 +1,7 @@
-"""FC III+ Chameleon Patcher - the light app: builds the FC III+ Chameleon cartridge from your own files.
-
-Give it your Final Cartridge III+ 4.1 CRT (and, if you like, JiffyDOS, the original files of the extra tools and the
-C64 / 1541 ROMs for a Turbo Chameleon 64 ROM set), press Patch. Nothing is downloaded or sent anywhere; your files
-are only read. Start: double-click fc3patcher.pyw, or  python fc3patcher.pyw
+"""FC III+ Chameleon Patcher: builds the FC III+ Chameleon cartridge. Everything is included except JiffyDOS (a
+commercial ROM): without it you get the cartridge as released; give your own JiffyDOS files to add SYSTEM > JIFFYDOS
+and the Chameleon JiffyDOS ROM set. Nothing is downloaded or sent anywhere; your files are only read.
+Start: double-click fc3patcher.pyw, or  python fc3patcher.pyw
 """
 import json, os, sys, threading, traceback
 import tkinter as tk
@@ -14,28 +13,23 @@ sys.path.insert(0, APP_DIR)
 from fc3builder import light, builder
 
 SETTINGS = os.path.join(APP_DIR, 'fc3patcher_settings.json')
-GROUPS = [('Required', ['fc3base']),
-          ('JiffyDOS (optional)', ['jiffydos_c64']),
-          ('Extra tools (optional: each one you give is added, the others are left out)',
-           ['mfcwt', 'dirmaster85', 'geos', 'tsb', 'sidplay']),
-          ('Turbo Chameleon 64 ROM set (optional)', ['kernal', 'basic', 'chargen', 'dos1541', 'jiffydos_1541'])]
-TYPES = {'fc3base': [('Cartridge', '*.crt')], 'mfcwt': [('Cartridge', '*.crt')], 'geos': [('Cartridge', '*.crt')],
-         'tsb': [('Disk image or program', '*.d64 *.prg')],
-         'sidplay': [('Program or disk image', '*.prg *.d64')],
-         'dirmaster85': [('Program or disk image', '*.prg *.d64')]}
+TYPES = {}
+GROUPS = [('JiffyDOS (optional, not included: a commercial ROM - give your own files)',
+           ['jiffydos_c64', 'jiffydos_1541'])]
 CREDITS = """FC III+ Chameleon %s by mKilla and Claude, 2026.
 Based on the Final Cartridge III+ 4.1 (SAM and EDK, 2015) and the Final Cartridge III (Riska, 1987).
 
-Built in (allowed to be passed on):
-  our patches, windows and BASIC tools (C64 OS BOOT, GEOS BOOT, SAVE SETTINGS ...)
-  SMON (c) 2022 Claus Schlereth - MIT licence (light\\licenses\\SMON_LICENSE)
-  GUI64 2.3 (c) 2025 WebFritzi - CC BY-NC 4.0, changed for the FC3 (light\\licenses\\GUI64_License.txt)
-
-From your own files (not included): Final Cartridge III+ 4.1, JiffyDOS (CMD), the C64 / 1541 ROMs
-(Commodore), Multi Floppy Commander with Turbo (retrochicken64), GEOS 2.1e (Ilker Ficicilar; GEOS: Berkeley
-Softworks), TSB NEO (Arndt Dettke), SIDPLAY64, DIR MASTER 8.5 (Coghen; Erol/Hitmen/Tempest).
-Without DIR MASTER 8.5, FC3+'s own DIR MASTER is taken from your FC3+ CRT.
-They all belong to their authors. Thank you!"""
+Included, all belonging to their authors - thank you:
+  Final Cartridge III+ 4.1 (SAM and EDK)
+  Multi Floppy Commander with Turbo 1.62 (retrochicken64, gitlab.com/retro3872809/commodore-64/mfcwt)
+  DIR MASTER 8.5 (Coghen; improved by Erol/Hitmen/Tempest)
+  GEOS 2.1e cartridge (Ilker Ficicilar; GEOS by Berkeley Softworks)
+  TSB NEO - Tuned Simons' BASIC (Arndt Dettke)
+  GUI64 2.3 (c) 2025 WebFritzi - CC BY-NC 4.0 (light/licenses/GUI64_License.txt)
+  SMON (c) 2022 Claus Schlereth - MIT licence (light/licenses/SMON_LICENSE)
+  SIDPLAY64
+  C64 / 1541 ROMs (Commodore) for the Chameleon ROM set
+From your own files: JiffyDOS (C64 KERNAL and 1541 ROM)."""
 
 
 class Tip:
@@ -81,7 +75,7 @@ class Patcher:
         self.rec = light.recipe()
         self.ver = light.version(self.rec)
         root.title('FC III+ Chameleon Patcher %s' % self.ver)
-        root.minsize(900, 600)
+        root.minsize(900, 420)
         self.vars, self.states, self._jobs = {}, {}, {}
         self._widgets()
         for k in self.vars:
@@ -92,7 +86,7 @@ class Patcher:
         head = ttk.Frame(r, padding=(10, 8, 10, 0))
         head.pack(fill='x')
         ttk.Label(head, text='FC III+ Chameleon %s' % self.ver, font=('Segoe UI', 13, 'bold')).pack(side='left')
-        ttk.Label(head, text='   builds the cartridge from your own files - nothing is downloaded or sent',
+        ttk.Label(head, text='   everything is included except JiffyDOS - nothing is downloaded or sent',
                   foreground='#555').pack(side='left')
         ttk.Button(head, text='Credits', command=self.credits).pack(side='right')
         body = ttk.Frame(r, padding=(10, 6))
@@ -135,7 +129,8 @@ class Patcher:
         self.summary.pack(side='left')
         self.log = ScrolledText(r, height=10, font=('Consolas', 9))
         self.log.pack(fill='both', expand=True, padx=10, pady=(0, 10))
-        self.say('Give at least your Final Cartridge III+ 4.1 CRT, then press Patch. Hover a name for what to give.')
+        self.say('Press Patch for the cartridge. Own JiffyDOS? Give its files first: SYSTEM > JIFFYDOS and the '
+                 'JiffyDOS ROM set are added. Hover a name for what to give.')
 
     def say(self, *msg):
         self.log.insert('end', ' '.join(str(m) for m in msg) + '\n')
@@ -171,11 +166,9 @@ class Patcher:
 
     def _summary(self):
         good = self._good()
-        extra = GROUPS[2][1]
-        tools = [k for k in extra if k in good]
-        self.summary.configure(text='%s; JiffyDOS %s; %d of %d extra tools' % (
-            'FC3+ CRT OK' if 'fc3base' in good else 'FC3+ CRT missing', 'yes' if 'jiffydos_c64' in good else 'no',
-            len(tools), len(extra)))
+        self.summary.configure(text='JiffyDOS: %s' % ('C64 KERNAL + 1541 ROM' if len(good) == 2 else
+                                                      'C64 KERNAL' if 'jiffydos_c64' in good else
+                                                      '1541 ROM only' if good else 'none (the cartridge as released)'))
 
     def _save(self):
         self.s['inputs'] = {k: v.get().strip() for k, v in self.vars.items()}
@@ -186,20 +179,15 @@ class Patcher:
     def patch(self):
         good = self._good()
         bad = [light.INPUTS[k][0] for k, v in self.vars.items() if v.get().strip() and k not in good]
-        if 'fc3base' not in good:
-            messagebox.showerror('Patch', 'The Final Cartridge III+ 4.1 CRT is required (and must show OK).')
-            return
         if bad and not messagebox.askyesno('Patch', 'Not usable, will be left out:\n  %s\n\nPatch anyway?'
                                            % '\n  '.join(bad)):
             return
         cham = self.cham.get()
-        need = ['basic', 'chargen'] + (['kernal', 'dos1541'] if cham == 'stock' else ['jiffydos_c64', 'jiffydos_1541'])
-        if cham != 'none' and any(k not in good for k in need):
-            miss = [light.INPUTS[k][0] for k in need if k not in good]
-            if not messagebox.askyesno('Chameleon ROM set', 'For the %s set these are missing:\n  %s\n\nPatch without '
-                                       'the ROM set?' % (cham, '\n  '.join(miss))):
+        if cham == 'jiffydos' and not all(k in good for k in ('jiffydos_c64', 'jiffydos_1541')):
+            if not messagebox.askyesno('Chameleon ROM set', 'The JiffyDOS ROM set needs both JiffyDOS files (C64 '
+                                       'KERNAL and 1541 ROM).\n\nMake the stock ROM set instead?'):
                 return
-            cham = 'none'
+            cham = 'stock'
         out = self.out.get().strip()
         if not out:
             return
@@ -237,7 +225,7 @@ class Patcher:
         for k, text in used:
             self.say('  %-34s %s' % (light.INPUTS[k][0], text))
         if left:
-            self.say('left out (no file given): %s' % ', '.join(left))
+            self.say('left out (no JiffyDOS): %s' % ', '.join(left))
         self.say(builder.format_report(rep).splitlines()[-1].strip())
         for w in written:
             self.say('wrote', w)

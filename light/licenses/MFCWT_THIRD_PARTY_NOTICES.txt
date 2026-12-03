@@ -1,0 +1,83 @@
+Third-Party Notices
+===================
+
+Tapecart command-mode protocol
+------------------------------
+
+The Tapecart tape-port transport and cycle-counted directory receiver are
+derived from the maintained Tapecart SD browser and programmer reference:
+https://codeberg.org/KimJorgensen/tapecart/src/branch/master/sd_browser
+
+The Tapecart SD Browser is derived from Draco Browser V1.0C 8 Bit
+(27.12.2009), Copyright 2009 by Draco. Its original-source notice is at:
+https://codeberg.org/KimJorgensen/tapecart/src/commit/1b6cc35b002ec4aa6080adf05753f0389cb53b19/sd_browser/README.md
+
+The optional TAP file-type mapping is documented by the v1.4-TAP source tag:
+https://github.com/rainisto/tapecart/tree/v1.4-TAP
+
+TAP-file support and its reset-and-load sequence were authored by Jarkko
+Sonninen in the following Tapecart commit:
+https://github.com/rainisto/tapecart/commit/490b66842875da2b87b4b8ec1b09fd29dfa3df24
+
+Copyright (C) 2013-2017 Ingo Korb <ingo@akana.de>
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+    1. Redistributions of source code must retain the above copyright
+       notice, this list of conditions and the following disclaimer.
+    2. Redistributions in binary form must reproduce the above copyright
+       notice, this list of conditions and the following disclaimer in the
+       documentation and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE REGENTS AND CONTRIBUTORS ``AS IS'' AND ANY
+EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE REGENTS OR CONTRIBUTORS BE LIABLE FOR ANY
+DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
+ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+CBMForNG drive formatter
+------------------------
+
+This distribution includes the CBMForNG 6502 drive formatter from OpenCBM:
+https://github.com/OpenCBM/OpenCBM/tree/894195ca74445f05cdeebb1fda731982d0a0f25a/opencbm/cbmforng
+
+Vendored files are stored under drive/vendor/cbmforng. The following license
+applies to that code and to its assembled binary embedded in the cartridge.
+
+Copyright (C) 1994-2004 Joe Forster/STA <sta(at)c64(dot)org>
+Copyright (C) 1999      Michael Klein <michael(dot)klein(at)puffin(dot)lb(dot)shuttle(dot)de>
+Copyright (C) 2005      Spiro Trikaliotis
+Copyright (C) 2005,2006 Wolfgang Moser (http://d81.de)
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+    * Redistributions of source code must retain the above copyright
+      notice, this list of conditions and the following disclaimer.
+    * Redistributions in binary form must reproduce the above copyright
+      notice, this list of conditions and the following disclaimer in
+      the documentation and/or other materials provided with the
+      distribution.
+    * Neither the name of the OpenCBM team nor the names of its
+      contributors may be used to endorse or promote products derived
+      from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS
+IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
+TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER
+OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

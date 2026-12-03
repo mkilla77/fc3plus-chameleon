@@ -1,0 +1,4 @@
+*.bin binary
+*.prg binary
+*.crt binary
+*.rom binary
